@@ -2,10 +2,10 @@
 |-----------|---------|---------------------------------------------------------------------|------------------|---------|---------|----------|-------------|--------------------|
 | Sprint 1  |         | Barebones Framework                                                 |                  | 2/5/25  | 2/18/25 |          |             |                    |
 |           | 1.1     | Create database                                                     | Patrick Brown    |         |         | High     | Started | Yes                |
-|           | 1.2     | Create login page                                                   | Richard Londola  |         |         | High     | Not Started | Yes                |
-|           | 1.3     | Create search page                                                  | Nina Trofimov    |         |         | High     | Not Started | Yes                |
-|           | 1.4     | Create book detail page                                             | Nina Trofimov    |         |         | High     | Not Started | Yes                |
-|           | 1.5     | Create sign up page                                                 | Richard Londola  |         |         | High     | Not Started | Yes                |
+|           | 1.2     | Create login page                                                   | Richard Londola  |         |         | High     | Started | Yes                |
+|           | 1.3     | Create search page                                                  | Nina Trofimov    |         |         | High     | Started | Yes                |
+|           | 1.4     | Create book detail page                                             | Nina Trofimov    |         |         | High     | Started | Yes                |
+|           | 1.5     | Create sign up page                                                 | Richard Londola  |         |         | High     | Started | Yes                |
 |           | 1.6     | Create documentation of the web pages and database layout on github | Jeremiah Green   |         |         | Medium   | Started | Yes                | 
 | Sprint 2  |         | More functionality                                                  |                  | 2/19/25 | 3/4/25  |          |             |                    |
 |           | 2.1     | API creation/port                                                   | Nina Trofimov    |         |         | High     | Not Started | Yes                |
