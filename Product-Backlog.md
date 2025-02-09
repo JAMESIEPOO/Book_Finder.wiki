@@ -1,5 +1,3 @@
-## Product Backlog
-
 | SPRINT    | TASK ID | TASK NAME (FEATURE)                                                 | ASSIGNED TO      | START   | FINISH  | PRIORITY | STATUS      | ASSIGNED TO SPRINT |
 |-----------|---------|---------------------------------------------------------------------|------------------|---------|---------|----------|-------------|--------------------|
 | Sprint 1  |         | Barebones Framework                                                 |                  | 2/5/25  | 2/18/25 |          |             |                    |
