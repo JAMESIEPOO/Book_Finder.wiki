@@ -1,0 +1,79 @@
+## 1. Introduction
+
+This document outlines the design and structure for the web pages used by the BookFinder web application.
+
+## 2. Page Descriptions
+
+### 2.1 Login Page
+
+#### Key Elements:
+
+- A login form with fields for email and password.
+
+- A submit button for authentication.
+
+- A link to the Sign-Up page for new users.
+
+#### Dependencies:
+
+- Stylesheet
+
+#### Functional Requirements:
+
+- The form submits user credentials via POST method.
+
+### 2.2 Sign-Up Page
+
+#### Key Elements:
+
+- A registration form with fields for username, email, password, and confirm password.
+
+- JavaScript validation to ensure password fields match.
+
+- A submit button to register the user.
+
+- A link to the Login page for existing users.
+
+#### Dependencies:
+
+- Stylesheet
+
+- JavaScript validation function.
+
+#### Functional Requirements:
+
+- The form submits user credentials via POST method.
+
+- JavaScript validation to check if passwords match.
+
+### 2.3 Search Page
+
+#### Key Elements:
+
+- A search bar to input keywords.
+
+- A dropdown to filter search results by title, genre, or publication date.
+
+- A button to trigger the search function.
+
+- A categorized book browsing section with clickable links to different book genres.
+
+#### Dependencies:
+
+- Stylesheet
+
+#### Functional Requirements:
+
+- Users can filter search results using the dropdown.
+
+- The browse section provides quick access to different book categories.
+
+## 3. Design Guidelines
+
+- Responsive Design: Ensure all pages are mobile-friendly using CSS.
+
+- Consistent Styling: Use ../static/css/style.css to maintain a uniform look across pages.
+
+- Navigation: Provide clear navigation links between Login and Sign-Up pages.
+
+- Accessibility: Use semantic HTML for better accessibility.
