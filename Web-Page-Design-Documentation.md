@@ -2,6 +2,8 @@
 
 This document outlines the design and structure for the web pages used by the BookFinder web application.
 
+---
+
 ## 2. Page Descriptions
 
 ### 2.1 Login Page
@@ -67,6 +69,8 @@ This document outlines the design and structure for the web pages used by the Bo
 - Users can filter search results using the dropdown.
 
 - The browse section provides quick access to different book categories.
+
+---
 
 ## 3. Design Guidelines
 
