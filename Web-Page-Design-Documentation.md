@@ -1,3 +1,11 @@
+## 0. Changelog
+
+| Date      | Description             |
+|-----------|-------------------------|
+| 2/28/2025 | Added book details page |
+
+---
+
 ## 1. Introduction
 
 This document outlines the design and structure for the web pages used by the BookFinder web application.
@@ -69,6 +77,22 @@ This document outlines the design and structure for the web pages used by the Bo
 - Users can filter search results using the dropdown.
 
 - The browse section provides quick access to different book categories.
+
+### 2.4 Book Details page
+
+#### Key Elements:
+
+- Add to wishlist button.
+
+- Title and book details listed with description.
+
+#### Dependencies:
+
+- Stylesheet
+
+#### Functional Requirements:
+
+- Users can add the selected book to their wishlist.
 
 ---
 
