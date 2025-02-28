@@ -1,6 +1,6 @@
 ## 1. Introduction
 
-This document outlines the database design for the Book Finder project as described in the Software Requirements Specification (SRS). The database is structured to support functionalities such as book search, reviews, user authentication, and recommendations.
+This document outlines the database design for the BookFinder web application as described in the Software Requirements Specification (SRS). The database is structured to support functionalities such as book search, reviews, user authentication, and recommendations.
 
 ---
 
