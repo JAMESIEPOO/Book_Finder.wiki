@@ -1,8 +1,8 @@
 ## 0. Changelog
 
-| Date      | Description             |
-|-----------|-------------------------|
-| 2/28/2025 | Added book details page |
+| Date      | Description              |
+|-----------|--------------------------|
+| 2/28/2025 | Added book details page. |
 
 ---
 
