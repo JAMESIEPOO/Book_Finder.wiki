@@ -1,3 +1,9 @@
+## 0. Changelog
+
+| Date      | Description                                                           |
+|-----------|-----------------------------------------------------------------------|
+| 3/3/2025  | Updated for most recent database changes. Formatting updated as well. |
+
 ## 1. Introduction
 
 This document outlines the database design for the BookFinder web application as described in the Software Requirements Specification (SRS). The database is structured to support functionalities such as book search, reviews, user authentication, and recommendations.
@@ -6,7 +12,7 @@ This document outlines the database design for the BookFinder web application as
 
 ## 2. Database Overview
 
-The database is implemented using PostgreSQL and consists of multiple tables that store information about users, books, authors, publishers, reviews, and user preferences. The relationships between these entities ensure data consistency and integrity.
+The database is implemented using PostgreSQL and consists of multiple tables that store information about users, books, authors, publishers, genres, reviews, and user preferences. The relationships between these entities ensure data consistency and integrity.
 
 ---
 
@@ -20,91 +26,70 @@ The entity relationship diagram can be found in the [database folder](https://gi
 
 ### 4.1. Tables and Attributes
 
-#### User Table: Stores user account information.
+#### Author:
 
-- userID (bigint, PK, Unique)
+    authorID (bigint, PRIMARY KEY, auto-incremented)
+    authorname (name, NOT NULL)
+    biography (text)
 
-- username (name, NOT NULL)
+#### Book:
 
-- email (varchar(254), NOT NULL)
+    bookID (bigint, PRIMARY KEY, auto-incremented)
+    title (character varying(100), NOT NULL)
+    authorID (bigint, FOREIGN KEY referencing Author.authorID)
+    summery (text)
+    rating (double precision, NOT NULL)
+    publisherID (bigint, FOREIGN KEY referencing Publisher.publisherID, NOT NULL)
+    date published (date, NOT NULL)
+    genreID (bigint, FOREIGN KEY referencing Genre.genreID)
 
-- password (varchar(20), NOT NULL)
+#### Favorites:
 
-- preferenceID (bigint, FK references Preferences(preferenceID), NOT NULL)
+    userID (bigint, FOREIGN KEY referencing User.userID)
+    bookID (bigint, FOREIGN KEY referencing Book.bookID)
 
-#### Author Table: Stores information about book authors.
+#### Genre:
 
-- authorID (bigint, PK, Unique)
+    genreID (bigint, PRIMARY KEY, auto-incremented)
+    genreName (character varying(20), NOT NULL)
 
-- name (name, NOT NULL)
+#### Publisher:
 
-- biography (text)
+    publisherID (bigint, PRIMARY KEY, auto-incremented)
+    publisherName (character varying(50), NOT NULL)
+    publisherInfo (text)
 
-#### Book Table: Stores book details.
+#### Review:
 
-- bookID (bigint, PK, Unique)
+    reviewID (bigint, PRIMARY KEY, auto-incremented)
+    bookID (bigint, FOREIGN KEY referencing Book.bookID, NOT NULL)
+    userID (bigint, FOREIGN KEY referencing User.userID, NOT NULL)
+    rating (double precision, NOT NULL)
+    reviewText (text)
+    timestamp (timestamp with time zone, DEFAULT now(), NOT NULL)
 
-- title (varchar(100), NOT NULL)
+#### User:
 
-- authorID (bigint, FK references Author(authorID), NOT NULL)
-
-- genre (varchar(20), NOT NULL)
-
-- summery (text)
-
-- rating (double precision, NOT NULL)
-
-- publisherID (bigint, FK references Publisher(publisherID), NOT NULL)
-
-- date published (date, NOT NULL)
-
-#### Publisher Table: Stores publisher details.
-
-- publisherID (bigint, PK, Unique)
-
-- publisher name (varchar(50), NOT NULL)
-
-- publisher info (text)
-
-#### Review Table: Stores user-submitted reviews.
-
-- reviewID (bigint, PK, Unique)
-
-- bookID (bigint, FK references Book(bookID), NOT NULL)
-
-- userID (bigint, FK references User(userID), NOT NULL)
-
-- rating (double precision, NOT NULL)
-
-- reviewText (text)
-
-- timestamp (timestamp with time zone, NOT NULL)
-
-#### Favorites Table: Stores user-favorited books.
-
-- userID (bigint, FK references User(userID))
-
-- bookID (bigint, FK references Book(bookID))
-
-#### Preferences Table: Stores user reading preferences.
-
-- preferenceID (bigint, PK, Unique)
-
-- genre (varchar(20), NOT NULL)
-
-- author (varchar(20), NOT NULL)
-
-- rating (double precision, DEFAULT 0)
+    userID (bigint, PRIMARY KEY, auto-incremented, UNIQUE)
+    username (name, NOT NULL)
+    email (character varying(254), NOT NULL)
+    password (character varying(20), NOT NULL)
+    genre (character varying(20))
+    rating (double precision)
+    authorID (bigint, FOREIGN KEY referencing Author.authorID)
 
 ### 4.2. Relationships
 
-- One-to-Many: A user can write multiple reviews, but each review is associated with one user.
-
-- One-to-Many: An author can have multiple books, but each book has only one author.
-
-- One-to-Many: A publisher can have multiple books, but each book is published by one publisher.
-
-- Many-to-Many: Users can favorite multiple books, and a book can be favorited by multiple users (handled via the Favorites table).
+| Parent Table | Child Table | Relationship Type | Foreign Key         |
+|--------------|-------------|-------------------|---------------------|
+| Author       | Book        | One-to-Many       | authorID in Book    |
+| Author       | User        | One-to-Many       | authorID in User    |
+| Book         | Review      | One-to-Many       | bookID in Review    |
+| Genre        | Book        | One-to-Many       | genreID in Book     |
+| Publisher    | Book        | One-to-Many       | publisherID in Book |
+| User         | Review      | One-to-Many       | userID in Review    |
+| Book         | Favorites   | Many-to-Many      | bookID in Favorites |
+| User         | Favorites   | Many-to-Many      | userID in Favorites |
 
 ---
 
@@ -122,7 +107,7 @@ The entity relationship diagram can be found in the [database folder](https://gi
 
 ## 6. Performance Optimization
 
-- Indexes: Implemented on userID, bookID, and authorID for fast retrieval.
+- Indexes: Implemented on userID, bookID, authorID, and genreID for fast retrieval.
 
 - Database Caching: Frequently accessed data will be cached.
 
