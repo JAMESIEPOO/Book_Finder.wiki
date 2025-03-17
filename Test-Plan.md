@@ -1,3 +1,9 @@
+## 0.0 Changelog
+
+| Date      | Description                                |
+|-----------|--------------------------------------------|
+| 3/16/2025 | Added scope and testing approach sections. |
+
 ## 1.0 Introduction
 
 This Test Plan for the BookFinder web application has been created to communicate our team's approach to testing. The document lists our objective, defines the scope of testing, identifies assumptions and risks, and outlines testing methodology, milestones, and deliverables. The testing process will ensure that all functionalities work as expected while maintaining usability, performance, and security standards.
@@ -20,7 +26,23 @@ BookFinder is a web application designed to provide a platform for user's to fin
 
 ### 2.1 In Scope
 
+- **Functionality Testing:** Verification of the book search tool, review submission, and author profile creation.
+
+- **Usability Testing:** Evaluating ease of navigation, clarity of UI elements, and user interaction efficiency.
+
+- **Compatibility Testing:** Ensuring consistent performance across various browsers (Chrome, Firefox, Edge, Safari) and devices (desktop, tablet, mobile).
+
+- **Performance Testing:** Measuring response times under different user loads, including simultaneous searches and high review submissions.
+
+- **Security Testing:** Identifying risks related to unauthorized data access, user authentication flaws, and content moderation vulnerabilities.
+
+- **Regression Testing:** Confirming new features do not introduce defects in existing functionalities.
+
 ### 2.2 Out of Scope
+
+- **External Data Integrations:** Testing integrations with third-party book data sources is excluded from the current phase.
+
+- **Social Media Features:** Testing and verification of social media sharing functionality.
 
 ---
 
@@ -47,6 +69,12 @@ BookFinder is a web application designed to provide a platform for user's to fin
 ---
 
 ## 4.0 Testing Approach
+
+Testing will be conducted iteratively using Agile methodologies, allowing for continuous feedback and improvements. The primary testing types include:
+
+- **Unit Testing:** Developers will test individual components such as search functionality and review submission.
+
+- **Functional Testing:** Evaluating core features, ensuring all functionalities behave as intended.
 
 ---
 
