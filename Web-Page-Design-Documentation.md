@@ -8,7 +8,7 @@
 
 ## 1. Introduction
 
-This document outlines the design and structure for the web pages used by the BookFinder web application.
+This document outlines the design and structure for the web pages used by the BookFinder web application. The goal of BookFinder is to provide users with a streamlined platform to search, find, and save information about their favorite books. This document serves as a reference for developers to understand the layout, functionality, and interconnectivitiy of the different pages within the application. It ensures consistency and usability across the platform as features are added and updated.
 
 ---
 
@@ -93,6 +93,50 @@ This document outlines the design and structure for the web pages used by the Bo
 #### Functional Requirements:
 
 - Users can add the selected book to their wishlist.
+
+### 2.5 Base
+
+#### Key Elements:
+
+- A link to log in.
+
+- A link to sign up.
+
+- A link to the search page.
+
+- A link to the home page.
+
+#### Dependencies:
+
+- Stylesheet
+
+#### Functional Requirements:
+
+- Basic landing page for guests. Provides links to all the basic functions of the website.
+
+### 2.6 Index
+
+#### Key Elements:
+
+- A link to the home page.
+
+- A link to the search page.
+
+- A signout button.
+
+#### Dependencies:
+
+- Stylesheet
+
+#### Functional Requirements:
+
+- Basic home page for logged in users. Provides links to all the basic functions of the website.
+
+### 2.7 User Favorites
+
+### 2.8 User profile
+
+### 2.9 User Review
 
 ---
 
